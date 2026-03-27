@@ -1,0 +1,5 @@
+EMAIL_USE_TLS=True
+EMAIL_HOST='smtp.gmail.com'
+EMAIL_HOST_USER='nmaheshyadav05@gmail.com'
+EMAIL_HOST_PASSWORD='Mahesh@798197'
+EMAIL_PORT=587

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Smart Finance Manager - Home</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    {% load static %}
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="{% static 'css/style-index.css' %}">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="navbar-content">
+            <div class="logo-section">
+                <i class="fas fa-wallet logo-icon"></i>
+                <h1>Smart Finance Manager</h1>
+            </div>
+            <div class="navbar-buttons">
+                {% if user.is_authenticated %}
+                    <button class="btn btn-primary"><a href="/dashboard">Dashboard</a></button>
+                    <button class="btn btn-secondary"><a href="/signout">Sign Out</a></button>
+                {% else %}
+                    <button class="btn btn-secondary"><a href="/signin">Sign In</a></button>
+                    <button class="btn btn-primary"><a href="/signup">Create Account</a></button>
+                {% endif %}
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Hero Section -->
+    <div class="hero-section">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            {% for message in messages %}
+            <div class="alert alert-{{ message.tags }} alert-dismissible" role="alert">
+                <strong>{{ message }}</strong>
+                <button type="button" class="close" aria-label="Close">&times;</button>
+            </div>
+            {% endfor %}
+
+            {% if user.is_authenticated %}
+                <div class="user-greeting">
+                    <h2>Welcome back, <strong>{{ fname }}</strong>! 👋</h2>
+                    <p>You are logged in and ready to manage your finances with ease.</p>
+                    <div class="cta-buttons">
+                        <button class="btn btn-primary"><a href="/dashboard">Go to Dashboard</a></button>
+                    </div>
+                </div>
+            {% else %}
+                <div class="hero-image-section">
+                    <div class="budget-image-container">
+                        <i class="fas fa-rupee-sign rupee-symbol"></i>
+                    </div>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        
+    </footer>
+</body>
+</html>

@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Finance Manager - Dashboard</title>
+    {% load static %}
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="{% static 'css/style-dashboard.css' %}">
+</head>
+<body>
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <h2 class="logo">
+                <i class="fas fa-wallet"></i>
+                <span>Smart Finance</span>
+            </h2>
+            <button class="sidebar-toggle" id="sidebarToggle">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+
+        <nav class="sidebar-menu">
+            <a href="#" class="menu-item active" data-page="dashboard">
+                <i class="fas fa-home"></i>
+                <span>Dashboard</span>
+            </a>
+            <a href="#" class="menu-item" data-page="income">
+                <i class="fas fa-arrow-down"></i>
+                <span>Income</span>
+            </a>
+            <a href="#" class="menu-item" data-page="expenses">
+                <i class="fas fa-arrow-up"></i>
+                <span>Expenses</span>
+            </a>
+            <a href="#" class="menu-item" data-page="budget">
+                <i class="fas fa-chart-pie"></i>
+                <span>Budget Planner</span>
+            </a>
+            <a href="#" class="menu-item" data-page="savings">
+                <i class="fas fa-piggy-bank"></i>
+                <span>Savings Goals</span>
+            </a>
+            <a href="#" class="menu-item" data-page="reports">
+                <i class="fas fa-chart-bar"></i>
+                <span>Reports</span>
+            </a>
+            <a href="#" class="menu-item" data-page="transactions">
+                <i class="fas fa-list"></i>
+                <span>Transactions</span>
+            </a>
+            <a href="#" class="menu-item" data-page="settings">
+                <i class="fas fa-cog"></i>
+                <span>Settings</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <a href="/signout" class="logout-btn">
+                <i class="fas fa-sign-out-alt"></i>
+                <span>Logout</span>
+            </a>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Top Navbar -->
+        <header class="navbar">
+            <div class="navbar-left">
+                <button class="menu-toggle" id="menuToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="Search transactions...">
+                </div>
+            </div>
+
+            <div class="navbar-right">
+                <button class="notification-btn" id="notificationBtn">
+                    <i class="fas fa-bell"></i>
+                    <span class="notification-badge">3</span>
+                </button>
+
+                <div class="user-profile">
+                    <img src="https://ui-avatars.com/api/?name={{ fname }}&background=667eea&color=fff" alt="User">
+                    <div class="user-dropdown">
+                        <span class="user-name">{{ fname }}</span>
+                        <a href="#" class="dropdown-item">Profile</a>
+                        <a href="#" class="dropdown-item">Settings</a>
+                        <a href="/signout" class="dropdown-item logout">Logout</a>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Dashboard Content -->
+        <div class="page-content">
+            <!-- Welcome Section -->
+            <section class="welcome-section">
+                <div class="welcome-content">
+                    <h1>Welcome back, <span class="user-greeting">{{ fname }}</span>! 👋</h1>
+                    <p>Track your income, expenses, savings, and budgets in one smart place.</p>
+                </div>
+                <div class="date-info">
+                    <p id="currentDate"></p>
+                </div>
+            </section>
+
+            <!-- Summary Cards -->
+            <section class="cards-section">
+                <div class="summary-card card-balance">
+                    <div class="card-header">
+                        <h3>Total Balance</h3>
+                        <i class="fas fa-wallet"></i>
+                    </div>
+                    <div class="card-body">
+                        <p class="amount">₹25,000</p>
+                        <span class="growth positive">
+                            <i class="fas fa-arrow-up"></i> 12% increase
+                        </span>
+                    </div>
+                </div>
+
+                <div class="summary-card card-income">
+                    <div class="card-header">
+                        <h3>Monthly Income</h3>
+                        <i class="fas fa-arrow-down"></i>
+                    </div>
+                    <div class="card-body">
+                        <p class="amount">₹15,000</p>
+                        <span class="growth positive">
+                            <i class="fas fa-arrow-up"></i> 5% increase
+                        </span>
+                    </div>
+                </div>
+
+                <div class="summary-card card-expenses">
+                    <div class="card-header">
+                        <h3>Monthly Expenses</h3>
+                        <i class="fas fa-arrow-up"></i>
+                    </div>
+                    <div class="card-body">
+                        <p class="amount">₹8,000</p>
+                        <span class="growth negative">
+                            <i class="fas fa-arrow-down"></i> 3% increase
+                        </span>
+                    </div>
+                </div>
+
+                <div class="summary-card card-savings">
+                    <div class="card-header">
+                        <h3>Total Savings</h3>
+                        <i class="fas fa-piggy-bank"></i>
+                    </div>
+                    <div class="card-body">
+                        <p class="amount">₹7,000</p>
+                        <span class="growth positive">
+                            <i class="fas fa-arrow-up"></i> 8% increase
+                        </span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Charts Section -->
+            <section class="charts-section">
+                <div class="chart-container">
+                    <div class="chart-card">
+                        <h3>Expense Categories</h3>
+                        <canvas id="expensePieChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="chart-container">
+                    <div class="chart-card">
+                        <h3>Monthly Spending</h3>
+                        <canvas id="monthlyBarChart"></canvas>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Quick Actions -->
+            <section class="quick-actions">
+                <button class="action-btn" id="addIncomeBtn">
+                    <i class="fas fa-plus"></i>
+                    <span>Add Income</span>
+                </button>
+                <button class="action-btn" id="addExpenseBtn">
+                    <i class="fas fa-plus"></i>
+                    <span>Add Expense</span>
+                </button>
+                <button class="action-btn" id="setBudgetBtn">
+                    <i class="fas fa-plus"></i>
+                    <span>Set Budget</span>
+                </button>
+                <button class="action-btn" id="savingsGoalBtn">
+                    <i class="fas fa-plus"></i>
+                    <span>Create Savings Goal</span>
+                </button>
+                <button class="action-btn" id="exportBtn">
+                    <i class="fas fa-download"></i>
+                    <span>Export Report</span>
+                </button>
+            </section>
+
+            <!-- Recent Transactions -->
+            <section class="transactions-section">
+                <div class="section-header">
+                    <h2>Recent Transactions</h2>
+                    <a href="#" class="view-all">View All →</a>
+                </div>
+                <div class="table-responsive">
+                    <table class="transactions-table">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Category</th>
+                                <th>Description</th>
+                                <th>Amount</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Mar 8</td>
+                                <td><span class="category-badge food">Food</span></td>
+                                <td>Lunch</td>
+                                <td class="amount-negative">-₹250</td>
+                                <td><span class="status-badge completed">Completed</span></td>
+                                <td class="actions">
+                                    <button class="action-icon"><i class="fas fa-edit"></i></button>
+                                    <button class="action-icon delete"><i class="fas fa-trash"></i></button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Mar 7</td>
+                                <td><span class="category-badge transport">Transport</span></td>
+                                <td>Bus Ticket</td>
+                                <td class="amount-negative">-₹80</td>
+                                <td><span class="status-badge completed">Completed</span></td>
+                                <td class="actions">
+                                    <button class="action-icon"><i class="fas fa-edit"></i></button>
+                                    <button class="action-icon delete"><i class="fas fa-trash"></i></button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Mar 6</td>
+                                <td><span class="category-badge shopping">Shopping</span></td>
+                                <td>Clothes</td>
+                                <td class="amount-negative">-₹1,200</td>
+                                <td><span class="status-badge completed">Completed</span></td>
+                                <td class="actions">
+                                    <button class="action-icon"><i class="fas fa-edit"></i></button>
+                                    <button class="action-icon delete"><i class="fas fa-trash"></i></button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Mar 5</td>
+                                <td><span class="category-badge income">Income</span></td>
+                                <td>Salary</td>
+                                <td class="amount-positive">+₹15,000</td>
+                                <td><span class="status-badge pending">Pending</span></td>
+                                <td class="actions">
+                                    <button class="action-icon"><i class="fas fa-edit"></i></button>
+                                    <button class="action-icon delete"><i class="fas fa-trash"></i></button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Budget Tracker -->
+            <section class="budget-section">
+                <div class="section-header">
+                    <h2>Budget Tracker</h2>
+                    <a href="#" class="view-all">Manage →</a>
+                </div>
+                <div class="budget-list">
+                    <div class="budget-item">
+                        <div class="budget-info">
+                            <h4>Food Budget</h4>
+                            <p class="budget-amount">₹2,000 / ₹3,000</p>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress" style="width: 67%"></div>
+                        </div>
+                    </div>
+
+                    <div class="budget-item">
+                        <div class="budget-info">
+                            <h4>Travel Budget</h4>
+                            <p class="budget-amount">₹800 / ₹1,500</p>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress" style="width: 53%"></div>
+                        </div>
+                    </div>
+
+                    <div class="budget-item">
+                        <div class="budget-info">
+                            <h4>Bills Budget</h4>
+                            <p class="budget-amount">₹1,200 / ₹2,000</p>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress" style="width: 60%"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Savings Goals -->
+            <section class="savings-section">
+                <div class="section-header">
+                    <h2>Savings Goals</h2>
+                    <a href="#" class="view-all">View All →</a>
+                </div>
+                <div class="goals-list">
+                    <div class="goal-item">
+                        <div class="goal-info">
+                            <h4>Emergency Fund</h4>
+                            <p class="goal-amount">₹10,000 / ₹50,000</p>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress" style="width: 20%;"></div>
+                        </div>
+                    </div>
+
+                    <div class="goal-item">
+                        <div class="goal-info">
+                            <h4>Vacation</h4>
+                            <p class="goal-amount">₹5,000 / ₹20,000</p>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress" style="width: 25%;"></div>
+                        </div>
+                    </div>
+
+                    <div class="goal-item">
+                        <div class="goal-info">
+                            <h4>New Laptop</h4>
+                            <p class="goal-amount">₹15,000 / ₹60,000</p>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress" style="width: 25%;"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Notifications Widget -->
+            <section class="notifications-section">
+                <div class="section-header">
+                    <h2>Notifications & Alerts</h2>
+                </div>
+                <div class="notifications-list">
+                    <div class="notification-item warning">
+                        <i class="fas fa-exclamation-circle"></i>
+                        <p>You spent 80% of your Food budget</p>
+                    </div>
+                    <div class="notification-item success">
+                        <i class="fas fa-lightbulb"></i>
+                        <p>You saved ₹2,000 this month</p>
+                    </div>
+                    <div class="notification-item info">
+                        <i class="fas fa-calendar"></i>
+                        <p>Electricity bill due tomorrow</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>&copy; 2026 Smart Finance Manager • Secure • Smart • Simple</p>
+        </footer>
+    </main>
+
+    <!-- Modal Forms -->
+    <div class="modal-overlay" id="modalOverlay"></div>
+
+    <!-- Quick Actions Forms -->
+    <div class="modal" id="incomeModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Add Income</h2>
+                <button class="modal-close">&times;</button>
+            </div>
+            <form class="modal-form">
+                <input type="text" placeholder="Source (Salary, Business, etc.)" required>
+                <input type="number" placeholder="Amount" required>
+                <input type="date" required>
+                <textarea placeholder="Description (optional)"></textarea>
+                <button type="submit" class="btn-primary">Add Income</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+    <script src="{% static 'js/dashboard.js' %}"></script>
+</body>
+</html>

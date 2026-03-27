@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Thank You - Smart Finance Manager</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/style-logout.css' %}">
+</head>
+<body>
+    <div class="logout-container">
+        <div class="logout-card">
+            <!-- Success Icon -->
+            <div class="success-icon">✓</div>
+            
+            <!-- Main Message -->
+            <h1 class="logout-title">Successfully Signed Out!</h1>
+            
+            <!-- Subtitle -->
+            <p class="logout-subtitle">Thank you for using Smart Finance Manager</p>
+            
+            <!-- Message -->
+            <div class="logout-message">
+                <p>We hope you had a productive session managing your finances.</p>
+                <p>Your financial security is our priority.</p>
+            </div>
+            
+            <!-- Features -->
+            <div class="features">
+                <div class="feature-item">
+                    <span class="feature-icon">🔒</span>
+                    <p>Your data is secure</p>
+                </div>
+                <div class="feature-item">
+                    <span class="feature-icon">⏰</span>
+                    <p>See you next time</p>
+                </div>
+                <div class="feature-item">
+                    <span class="feature-icon">📊</span>
+                    <p>Track your progress</p>
+                </div>
+            </div>
+            
+            <!-- Action Buttons -->
+            <div class="action-buttons">
+                <button class="btn btn-primary" onclick="window.location.href='/'">
+                    Back to Home
+                </button>
+                <button class="btn btn-secondary" onclick="window.location.href='/signin'">
+                    Sign In Again
+                </button>
+            </div>
+            
+            <!-- Footer Message -->
+            <p class="footer-message">See you soon! 👋</p>
+        </div>
+    </div>
+</body>
+</html>

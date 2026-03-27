@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Sign Up - Smart Finance Manager</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    {% load static %}
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="{% static 'css/style-signup.css' %}">
+</head>
+<body>
+    <div class="signup-container">
+        <!-- Left Section - Brand & Benefits -->
+        <div class="signup-left">
+            <div class="brand-section">
+                <div class="brand-icon">
+                    <i class="fas fa-wallet"></i>
+                </div>
+                <h1>Smart Finance Manager</h1>
+                <p>Your personal financial companion</p>
+            </div>
+
+            <div class="features-list">
+                <h3>Get Started Today</h3>
+                <div class="feature-item">
+                    <div class="feature-number">1</div>
+                    <span>Create your free account</span>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-number">2</div>
+                    <span>Connect your finances</span>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-number">3</div>
+                    <span>Start managing smartly</span>
+                </div>
+            </div>
+
+            <div class="quote-section">
+                <p>"Take control of your finances today!"</p>
+            </div>
+        </div>
+
+        <!-- Right Section - Signup Form -->
+        <div class="signup-right">
+            <div class="form-container">
+                <h2>Create Your Account</h2>
+                <p class="form-subtitle">Join thousands managing their finances smarter</p>
+
+                {% for message in messages %}
+                <div class="alert alert-{{ message.tags }}" role="alert">
+                    <i class="fas fa-exclamation-circle"></i>
+                    <strong>{{ message }}</strong>
+                </div>
+                {% endfor %}
+
+                <form action="/signup" method="post">
+                    {% csrf_token %}
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="fname">
+                                <i class="fas fa-user"></i>
+                                First Name
+                            </label>
+                            <input 
+                                type="text" 
+                                id="fname" 
+                                name="fname" 
+                                placeholder="Your first name"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="lname">
+                                <i class="fas fa-user"></i>
+                                Last Name
+                            </label>
+                            <input 
+                                type="text" 
+                                id="lname" 
+                                name="lname" 
+                                placeholder="Your last name"
+                                required
+                            >
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="username">
+                            <i class="fas fa-at"></i>
+                            Username
+                        </label>
+                        <input 
+                            type="text" 
+                            id="username" 
+                            name="username" 
+                            placeholder="Letters and numbers only (max 10 chars)"
+                            required
+                        >
+                        <small>Only letters and numbers allowed</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">
+                            <i class="fas fa-envelope"></i>
+                            Email Address
+                        </label>
+                        <input 
+                            type="email" 
+                            id="email" 
+                            name="email" 
+                            placeholder="your@email.com"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password1">
+                            <i class="fas fa-lock"></i>
+                            Password
+                        </label>
+                        <div class="password-input-wrapper">
+                            <input 
+                                type="password" 
+                                id="password1" 
+                                name="password1" 
+                                placeholder="Create a strong password"
+                                required
+                            >
+                            <button type="button" class="password-toggle" onclick="togglePassword('password1')">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password2">
+                            <i class="fas fa-lock"></i>
+                            Confirm Password
+                        </label>
+                        <div class="password-input-wrapper">
+                            <input 
+                                type="password" 
+                                id="password2" 
+                                name="password2" 
+                                placeholder="Re-enter your password"
+                                required
+                            >
+                            <button type="button" class="password-toggle" onclick="togglePassword('password2')">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-signup">Create Account</button>
+                </form>
+
+                <div class="form-divider">
+                    <span>or</span>
+                </div>
+
+                <div class="form-footer">
+                    <p>Already have an account?</p>
+                    <a href="/signin" class="signin-link">Sign in here</a>
+                </div>
+
+                <div class="terms-text">
+                    <small>By creating an account, you agree to our Terms of Service and Privacy Policy</small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function togglePassword(fieldId) {
+            const passwordInput = document.getElementById(fieldId);
+            const toggleBtn = event.currentTarget;
+            
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+                toggleBtn.innerHTML = '<i class="fas fa-eye-slash"></i>';
+            } else {
+                passwordInput.type = 'password';
+                toggleBtn.innerHTML = '<i class="fas fa-eye"></i>';
+            }
+        }
+    </script>
+</body>
+</html>
